@@ -144,6 +144,9 @@ export class PasswordLockerSettingTab extends PluginSettingTab {
   /** Leaving the settings page re-locks the settings-specific unlock. */
   hide(): void {
     this.locker.lockSettings();
+    // The settings modal renders from the cached definitions, so rebuild them
+    // here. Otherwise reopening the tab would still show the unlocked layout.
+    this.settingItems = this.getSettingDefinitions();
   }
 
   private addHeading(containerEl: HTMLElement, text: string): void {

@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file.
 
+## 1.0.4 - 2026-12-17
+
+### Fixed
+
+- Closing the settings page now re-locks it immediately. The tab's cached setting definitions are rebuilt in `hide()`, so reopening Settings always shows the unlock prompt again instead of the unlocked sections.
+
 ## 1.0.3 - 2026-12-17
 
 ### Fixed
