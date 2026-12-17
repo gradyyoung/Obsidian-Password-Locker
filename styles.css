@@ -116,7 +116,7 @@
    -------------------------------------------------------------------------- */
 
 .tree-item.opl-hidden-item {
-  display: none !important;
+  display: none;
 }
 
 .opl-lock-badge {
@@ -171,8 +171,8 @@
   position: relative;
 }
 
-.opl-leaf-locked > .view-content > :not(.opl-lock-screen) {
-  display: none !important;
+.workspace-leaf-content.opl-leaf-locked > .view-content > :not(.opl-lock-screen) {
+  display: none;
 }
 
 .opl-lock-screen {
@@ -355,7 +355,7 @@
 }
 
 .opl-error[hidden] {
-  display: none !important;
+  display: none;
 }
 
 .opl-modal-buttons {

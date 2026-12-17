@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file.
 
+## 1.0.3 - 2026-12-17
+
+### Fixed
+
+- Removed `!important` declarations from `styles.css` to clear the CSS lint warnings, raising selector specificity where needed.
+
 ## 1.0.2 - 2026-12-17
 
 ### Fixed
