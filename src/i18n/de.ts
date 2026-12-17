@@ -69,7 +69,7 @@ export const de: TranslationDictionary = {
   "settings.security.body":
     "Dieses Plugin beschränkt den Zugriff auf gesperrte Ordner nur in der Obsidian-Oberfläche. Dateien werden nicht verschlüsselt, umbenannt oder verschoben; wer Zugriff auf den Vault-Ordner auf dem Datenträger, auf andere Apps oder auf Synchronisierungstools hat, kann sie weiterhin lesen. Verwende es nicht als echte Verschlüsselung.",
   "settings.forgotPassword.title": "Passwort vergessen?",
-  "settings.forgotPassword.body": "Die Dateien sind nicht verschlüsselt – löschen Sie data.json unter .obsidian/plugins/password-locker, um die Sperre zu entfernen.",
+  "settings.forgotPassword.body": "Die Dateien sind nicht verschlüsselt – löschen Sie {path}, um die Sperre zu entfernen.",
   "settings.lock.title": "Einstellungen sind gesperrt",
   "settings.lock.desc": "Geben Sie Ihr Passwort ein, um Passwort, Hinweis, gesperrte Ordner, automatisches Sperren oder Sprache zu ändern.",
 

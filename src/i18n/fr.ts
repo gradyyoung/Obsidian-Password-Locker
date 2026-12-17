@@ -69,7 +69,7 @@ export const fr: TranslationDictionary = {
   "settings.security.body":
     "Ce plugin limite uniquement l'accès aux dossiers verrouillés dans l'interface d'Obsidian. Les fichiers ne sont ni chiffrés, ni renommés, ni déplacés ; toute personne ayant accès au dossier du coffre sur le disque, à une autre application ou à un outil de synchronisation peut toujours les lire. Ne l'utilisez pas comme un véritable chiffrement.",
   "settings.forgotPassword.title": "Mot de passe oublié ?",
-  "settings.forgotPassword.body": "Les fichiers ne sont pas chiffrés : supprimez data.json dans .obsidian/plugins/password-locker pour retirer le verrouillage.",
+  "settings.forgotPassword.body": "Les fichiers ne sont pas chiffrés : supprimez {path} pour retirer le verrouillage.",
   "settings.lock.title": "Les paramètres sont verrouillés",
   "settings.lock.desc": "Saisissez votre mot de passe pour modifier le mot de passe, l'indice, les dossiers verrouillés, le verrouillage automatique ou la langue.",
 

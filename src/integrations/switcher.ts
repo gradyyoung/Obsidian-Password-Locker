@@ -114,7 +114,7 @@ export class SwitcherController {
       };
 
       manager.getSuggestionsAsync = wrapped;
-      this.suggestPatches.set(manager, original as LinkSuggestManagerLike["getSuggestionsAsync"]);
+      this.suggestPatches.set(manager, original);
     }
   }
 

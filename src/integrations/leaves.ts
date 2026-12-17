@@ -63,9 +63,7 @@ export class LeafGuard {
     containerEl.addClass("opl-leaf-locked");
     let overlay = this.findOverlay(contentEl);
     if (!overlay) {
-      overlay = contentEl.ownerDocument.createElement("div");
-      overlay.className = "opl-lock-screen";
-      contentEl.appendChild(overlay);
+      overlay = contentEl.createDiv({ cls: "opl-lock-screen" });
     }
     this.renderOverlay(overlay, root);
   }
@@ -79,7 +77,7 @@ export class LeafGuard {
       path && this.plugin.isVaultLocked()
         ? getLockedRootForPath(path, this.plugin.settings.lockedFolders)
         : null;
-    let badge = header.querySelector(".opl-tab-lock") as HTMLElement | null;
+    let badge = header.querySelector<HTMLElement>(".opl-tab-lock");
 
     if (!root) {
       badge?.remove();
@@ -96,8 +94,7 @@ export class LeafGuard {
     }
 
     if (!badge) {
-      badge = header.ownerDocument.createElement("span");
-      badge.className = "opl-tab-lock";
+      badge = header.createSpan({ cls: "opl-tab-lock" });
       titleEl.insertAdjacentElement("afterend", badge);
     } else if (badge.previousElementSibling !== titleEl) {
       titleEl.insertAdjacentElement("afterend", badge);
@@ -122,42 +119,26 @@ export class LeafGuard {
     if (overlay.dataset.oplRoot === root && overlay.dataset.oplLocale === this.plugin.locale) return;
 
     const t = this.plugin.t;
-    const doc = overlay.ownerDocument;
     overlay.dataset.oplRoot = root;
     overlay.dataset.oplLocale = this.plugin.locale;
     overlay.replaceChildren();
 
-    const card = doc.createElement("div");
-    card.className = "opl-lock-card";
+    const card = overlay.createDiv({ cls: "opl-lock-card" });
 
-    const iconWrap = doc.createElement("div");
-    iconWrap.className = "opl-lock-icon";
+    const iconWrap = card.createDiv({ cls: "opl-lock-icon" });
     setIcon(iconWrap, "lock");
-    card.appendChild(iconWrap);
 
-    const title = doc.createElement("h2");
-    title.className = "opl-lock-title";
-    title.textContent = t("lockScreen.title");
-    card.appendChild(title);
+    card.createEl("h2", { cls: "opl-lock-title", text: t("lockScreen.title") });
+    card.createEl("p", { cls: "opl-lock-desc", text: t("lockScreen.desc") });
 
-    const desc = doc.createElement("p");
-    desc.className = "opl-lock-desc";
-    desc.textContent = t("lockScreen.desc");
-    card.appendChild(desc);
-
-    const button = doc.createElement("button");
-    button.type = "button";
-    button.className = "opl-btn mod-cta opl-lock-unlock";
-    const buttonIcon = doc.createElement("span");
-    buttonIcon.className = "opl-btn-icon";
+    const button = card.createEl("button", {
+      cls: "opl-btn mod-cta opl-lock-unlock",
+      attr: { type: "button" },
+    });
+    const buttonIcon = button.createSpan({ cls: "opl-btn-icon" });
     setIcon(buttonIcon, "lock-open");
-    const buttonLabel = doc.createElement("span");
-    buttonLabel.textContent = t("lockScreen.button");
-    button.append(buttonIcon, buttonLabel);
+    button.createSpan({ text: t("lockScreen.button") });
     button.addEventListener("click", () => this.plugin.requestUnlock());
-    card.appendChild(button);
-
-    overlay.appendChild(card);
   }
 
   private removeOverlay(containerEl: HTMLElement, contentEl?: HTMLElement): void {

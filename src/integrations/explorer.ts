@@ -83,8 +83,7 @@ export class ExplorerController {
   private decorateItem(item: ExplorerFileItem): void {
     const { el, file } = item;
     const path = file.path;
-    const selfEl =
-      item.selfEl ?? (el.querySelector(":scope > .tree-item-self") as HTMLElement | null);
+    const selfEl = item.selfEl ?? el.querySelector<HTMLElement>(":scope > .tree-item-self");
     if (!selfEl) return;
 
     const settings = this.plugin.settings;
@@ -101,14 +100,11 @@ export class ExplorerController {
     el.classList.toggle("opl-locked-root", protectedRoot && locked);
     el.classList.toggle("opl-unlocked-root", protectedRoot && !locked);
 
-    const doc = el.ownerDocument;
-    let badge = selfEl.querySelector(":scope > .opl-lock-badge") as HTMLElement | null;
+    let badge = selfEl.querySelector<HTMLElement>(":scope > .opl-lock-badge");
 
     if (protectedRoot) {
       if (!badge) {
-        badge = doc.createElement("span");
-        badge.className = "opl-lock-badge";
-        selfEl.appendChild(badge);
+        badge = selfEl.createSpan({ cls: "opl-lock-badge" });
       }
 
       const icon = locked ? "lock" : "lock-open";
@@ -147,9 +143,9 @@ export class ExplorerController {
       const titleEl = target.closest(".nav-folder-title, .nav-file-title") as HTMLElement | null;
       if (!titleEl || !containerEl.contains(titleEl)) return;
 
-      const navEl = titleEl.parentElement as HTMLElement | null;
+      const navEl = titleEl.parentElement;
       const view = this.views.get(containerEl);
-      const resolvedFromView = navEl ? (view?.files?.get(navEl) as TAbstractFile | undefined) : undefined;
+      const resolvedFromView = navEl ? view?.files?.get(navEl) : undefined;
       const path = navEl?.dataset.oplPath ?? resolvedFromView?.path ?? titleEl.dataset.oplPath;
       if (!path) return;
       if (!isPathUnderLockedFolder(path, this.plugin.settings.lockedFolders)) return;
@@ -199,7 +195,7 @@ export class ExplorerController {
         if (!item?.el) continue;
         item.el.classList.remove("opl-hidden-item", "opl-locked-root", "opl-unlocked-root");
         delete item.el.dataset.oplPath;
-        const selfEl = item.selfEl ?? (item.el.querySelector(":scope > .tree-item-self") as HTMLElement | null);
+        const selfEl = item.selfEl ?? item.el.querySelector<HTMLElement>(":scope > .tree-item-self");
         if (selfEl) {
           delete selfEl.dataset.oplPath;
           selfEl.querySelector(":scope > .opl-lock-badge")?.remove();

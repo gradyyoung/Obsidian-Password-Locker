@@ -68,7 +68,7 @@ export const zhCN: TranslationDictionary = {
   "settings.security.body":
     "本插件只在 Obsidian 界面内对上锁目录做访问限制。文件不会被加密、重命名或移动；任何能访问磁盘上仓库目录的人、其他应用或同步工具仍然可以读取它们。请勿将其当作真正的加密工具。",
   "settings.forgotPassword.title": "忘记密码？",
-  "settings.forgotPassword.body": "文件本身没有加密，删除 .obsidian/plugins/password-locker/data.json 即可移除密码锁。",
+  "settings.forgotPassword.body": "文件本身没有加密，删除 {path} 即可移除密码锁。",
   "settings.lock.title": "设置已锁定",
   "settings.lock.desc": "输入密码后才能修改密码、提示语、上锁目录、自动上锁和语言。",
 

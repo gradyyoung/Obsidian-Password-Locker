@@ -69,7 +69,7 @@ export const es: TranslationDictionary = {
   "settings.security.body":
     "Este complemento solo restringe el acceso a las carpetas bloqueadas dentro de la interfaz de Obsidian. Los archivos no se cifran, renombran ni mueven; cualquier persona con acceso a la carpeta de la bóveda en el disco, otra aplicación o una herramienta de sincronización todavía puede leerlos. No lo uses como cifrado real.",
   "settings.forgotPassword.title": "¿Olvidaste tu contraseña?",
-  "settings.forgotPassword.body": "Los archivos no están cifrados: elimina data.json en .obsidian/plugins/password-locker para quitar el bloqueo.",
+  "settings.forgotPassword.body": "Los archivos no están cifrados: elimina {path} para quitar el bloqueo.",
   "settings.lock.title": "La configuración está bloqueada",
   "settings.lock.desc": "Introduce tu contraseña para cambiar la contraseña, la pista, las carpetas bloqueadas, el bloqueo automático o el idioma.",
 

@@ -1,4 +1,5 @@
 import { Notice, PluginSettingTab, Setting, TFolder, setIcon, setTooltip } from "obsidian";
+import type { SettingDefinitionItem, SettingDefinitionRender } from "obsidian";
 import type PasswordLockerPlugin from "../main";
 import {
   AUTO_LOCK_OPTIONS,
@@ -37,10 +38,9 @@ export class PasswordLockerSettingTab extends PluginSettingTab {
     this.locker = plugin;
   }
 
-  display(): void {
-    const { containerEl } = this;
-    containerEl.empty();
-    containerEl.addClass("opl-settings");
+  getSettingDefinitions(): SettingDefinitionItem[] {
+    this.containerEl.addClass("opl-settings");
+    const t = this.locker.t;
     const hasPassword = this.locker.settings.password !== null;
 
     // Every setting below is editable only after the settings page has been
@@ -48,30 +48,97 @@ export class PasswordLockerSettingTab extends PluginSettingTab {
     if (this.locker.isSettingsLocked()) {
       // The settings lock card replaces the global status card here so the
       // locked state is not shown twice; it sits at the very top of the page.
-      this.renderSettingsLock(containerEl);
-      this.renderFooter(containerEl, hasPassword);
-      return;
+      return [
+        this.createRenderItem(t("settings.lock.title"), t("settings.lock.desc"), (containerEl) => {
+          this.renderSettingsLock(containerEl);
+        }),
+        ...this.footerDefinitions(hasPassword),
+      ];
     }
 
-    this.renderStatus(containerEl);
-    this.renderPasswordSection(containerEl);
-    this.renderFoldersSection(containerEl);
-    this.renderAutoLockSection(containerEl);
-    this.renderLanguageSection(containerEl);
-    this.renderFooter(containerEl, hasPassword);
+    const settings = this.locker.settings;
+    const enabled = hasLockProtection(settings);
+    const locked = isVaultLocked(settings, this.locker.unlocked);
+    const titleKey: TranslationKey = locked
+      ? "settings.status.locked"
+      : enabled
+        ? "settings.status.unlocked"
+        : "settings.status.inactive";
+    const descKey: TranslationKey = locked
+      ? "settings.status.lockedDesc"
+      : enabled
+        ? "settings.status.unlockedDesc"
+        : "settings.status.noPasswordDesc";
+    const passwordHeading = hasPassword
+      ? t("settings.password.headingChange")
+      : t("settings.password.headingSet");
+
+    return [
+      this.createRenderItem(t(titleKey), t(descKey), (containerEl) => {
+        this.renderStatus(containerEl);
+      }),
+      this.createRenderItem(passwordHeading, t("settings.password.desc"), (containerEl) => {
+        this.renderPasswordSection(containerEl);
+      }),
+      this.createRenderItem(t("settings.folders.heading"), t("settings.folders.desc"), (containerEl) => {
+        this.renderFoldersSection(containerEl);
+      }),
+      this.createRenderItem(t("settings.autolock.heading"), undefined, (containerEl) => {
+        this.renderAutoLockSection(containerEl);
+      }),
+      this.createRenderItem(t("settings.language.heading"), undefined, (containerEl) => {
+        this.renderLanguageSection(containerEl);
+      }),
+      ...this.footerDefinitions(hasPassword),
+    ];
+  }
+
+  private createRenderItem(
+    name: string,
+    desc: string | undefined,
+    renderSection: (containerEl: HTMLElement) => void,
+  ): SettingDefinitionRender {
+    return {
+      name,
+      desc,
+      render: (setting) => {
+        const containerEl = setting.settingEl;
+        containerEl.empty();
+        containerEl.addClass("opl-settings-section");
+        renderSection(containerEl);
+      },
+    };
+  }
+
+  private dataFilePath(): string {
+    return `${this.app.vault.configDir}/plugins/${this.locker.manifest.id}/data.json`;
   }
 
   /** Security notice sits at the very bottom, with the password recovery card under it. */
-  private renderFooter(containerEl: HTMLElement, hasPassword: boolean): void {
-    this.renderSecurityNotice(containerEl);
+  private footerDefinitions(hasPassword: boolean): SettingDefinitionItem[] {
+    const t = this.locker.t;
+    const items: SettingDefinitionItem[] = [
+      this.createRenderItem(t("settings.security.heading"), t("settings.security.body"), (containerEl) => {
+        this.renderSecurityNotice(containerEl);
+      }),
+    ];
     if (hasPassword) {
-      this.renderNoticeCard(containerEl, {
-        tone: "info",
-        icon: "info",
-        title: this.locker.t("settings.forgotPassword.title"),
-        text: this.locker.t("settings.forgotPassword.body"),
-      });
+      items.push(
+        this.createRenderItem(
+          t("settings.forgotPassword.title"),
+          t("settings.forgotPassword.body", { path: this.dataFilePath() }),
+          (containerEl) => {
+            this.renderNoticeCard(containerEl, {
+              tone: "info",
+              icon: "info",
+              title: t("settings.forgotPassword.title"),
+              text: t("settings.forgotPassword.body", { path: this.dataFilePath() }),
+            });
+          },
+        ),
+      );
     }
+    return items;
   }
 
   /** Leaving the settings page re-locks the settings-specific unlock. */
@@ -204,7 +271,7 @@ export class PasswordLockerSettingTab extends PluginSettingTab {
           return;
         }
         errorEl.textContent = "";
-        this.display();
+        this.update();
       } finally {
         busy = false;
         button.disabled = false;
@@ -295,7 +362,7 @@ export class PasswordLockerSettingTab extends PluginSettingTab {
         try {
           await this.locker.setInitialPassword(newValue, hint);
           notice(t("notice.passwordSet"));
-          this.display();
+          this.update();
         } finally {
           busy = false;
           if (submitButton) submitButton.disabled = false;
@@ -330,13 +397,13 @@ export class PasswordLockerSettingTab extends PluginSettingTab {
           notice(t("notice.nothingToUpdate"));
         } else if (result === "password") {
           notice(t("notice.passwordChanged"));
-          this.display();
+          this.update();
         } else if (result === "invalid") {
           notice(t("notice.passwordTooShort", { min: PASSWORD_MIN_LENGTH }));
           focusField(newInput);
         } else {
           notice(t("notice.hintUpdated"));
-          this.display();
+          this.update();
         }
       } finally {
         busy = false;
@@ -480,7 +547,7 @@ export class PasswordLockerSettingTab extends PluginSettingTab {
           onConfirm: async () => {
             await this.locker.removeLockedFolder(path);
             new Notice(t("notice.folderRemoved", { path }));
-            this.display();
+            this.update();
           },
         }).open();
       });
@@ -610,7 +677,7 @@ export class PasswordLockerSettingTab extends PluginSettingTab {
                   : "notice.folderMissing";
           new Notice(t(key));
         }
-        this.display();
+        this.update();
       } finally {
         busy = false;
         button.disabled = false;
@@ -701,7 +768,7 @@ export class PasswordLockerSettingTab extends PluginSettingTab {
         dropdown.onChange(async (value) => {
           if (!isLanguagePreference(value)) return;
           await this.locker.setLanguage(value);
-          this.display();
+          this.update();
         });
       });
   }

@@ -378,6 +378,15 @@
   padding-top: var(--size-4-4, 16px);
 }
 
+/* Declarative settings rows host our custom sections; neutralize Obsidian's
+   default row layout so the sections keep their original appearance. */
+.opl-settings .opl-settings-section {
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
 .opl-status-card {
   display: flex;
   align-items: center;

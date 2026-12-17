@@ -52,8 +52,7 @@ export function base64ToBytes(value: string): Uint8Array {
 
 function getSubtle(): SubtleCrypto | null {
   try {
-    const cryptoApi = globalThis.crypto;
-    return cryptoApi && cryptoApi.subtle ? cryptoApi.subtle : null;
+    return crypto?.subtle ?? null;
   } catch {
     return null;
   }
@@ -61,7 +60,7 @@ function getSubtle(): SubtleCrypto | null {
 
 function getRandomBytes(length: number): Uint8Array {
   const bytes = new Uint8Array(length);
-  globalThis.crypto.getRandomValues(bytes);
+  crypto.getRandomValues(bytes);
   return bytes;
 }
 

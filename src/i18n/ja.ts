@@ -69,7 +69,7 @@ export const ja: TranslationDictionary = {
   "settings.security.body":
     "このプラグインは Obsidian の画面内でロック済みフォルダへのアクセスを制限するだけです。ファイルは暗号化・改名・移動されず、ディスク上の保管庫フォルダにアクセスできる人、他のアプリ、同期ツールは引き続き内容を読めます。本格的な暗号化として使用しないでください。",
   "settings.forgotPassword.title": "パスワードを忘れましたか？",
-  "settings.forgotPassword.body": "ファイルは暗号化されていないため、.obsidian/plugins/password-locker/data.json を削除するとロックを解除できます。",
+  "settings.forgotPassword.body": "ファイルは暗号化されていないため、{path} を削除するとロックを解除できます。",
   "settings.lock.title": "設定はロックされています",
   "settings.lock.desc": "パスワード、ヒント、ロックするフォルダ、自動ロック、言語を変更するにはパスワードを入力してください。",
 

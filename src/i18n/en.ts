@@ -78,7 +78,7 @@ export const en = {
     "This plugin only restricts access to locked folders inside the Obsidian interface. Files are not encrypted, renamed or moved, and anyone with access to the vault folder on disk, another app or a sync tool can still read them. Do not use it as real encryption.",
 
   "settings.forgotPassword.title": "Forgot your password?",
-  "settings.forgotPassword.body": "Files are not encrypted, so you can remove the lock by deleting data.json in .obsidian/plugins/password-locker.",
+  "settings.forgotPassword.body": "Files are not encrypted, so you can remove the lock by deleting {path}.",
   "settings.lock.title": "Settings are locked",
   "settings.lock.desc": "Enter your password to change the password, hint, locked folders, auto-lock or language.",
 

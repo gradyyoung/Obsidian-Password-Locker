@@ -1,8 +1,8 @@
 {
   "id": "password-locker",
   "name": "Password Locker",
-  "version": "1.0.1",
-  "minAppVersion": "1.5.0",
+  "version": "1.0.2",
+  "minAppVersion": "1.13.0",
   "description": "Lock folders behind a password in the interface, filter them from search, and auto-lock after inactivity. UI-only protection; files are not encrypted.",
   "author": "GradyYoung",
   "authorUrl": "https://github.com/gradyyoung",

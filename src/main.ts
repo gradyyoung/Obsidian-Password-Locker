@@ -139,7 +139,7 @@ export default class PasswordLockerPlugin extends Plugin {
     this.search?.sync();
     this.search?.rerunSearches();
     this.updateRibbon();
-    if (this.settingTab && this.settingTab.containerEl.isConnected) this.settingTab.display();
+    if (this.settingTab && this.settingTab.containerEl.isConnected) this.settingTab.update();
   }
 
   // -------------------------------------------------------------------------
@@ -196,13 +196,7 @@ export default class PasswordLockerPlugin extends Plugin {
       const language = getLanguage();
       if (language) return language;
     } catch {
-      // Fall through to alternative detection.
-    }
-    try {
-      const stored = window.localStorage.getItem("language");
-      if (stored) return stored;
-    } catch {
-      // localStorage can be unavailable in hardened webviews.
+      // Fall through to the browser language if the API is unavailable.
     }
     return typeof navigator !== "undefined" ? navigator.language : "en";
   }
@@ -513,7 +507,7 @@ export default class PasswordLockerPlugin extends Plugin {
       new Notice(
         this.t(this.isVaultLocked() ? "notice.folderAdded" : "notice.folderAddedUnlocked", { path }),
       );
-      if (this.settingTab?.containerEl.isConnected) this.settingTab.display();
+      if (this.settingTab?.containerEl.isConnected) this.settingTab.update();
       return;
     }
 

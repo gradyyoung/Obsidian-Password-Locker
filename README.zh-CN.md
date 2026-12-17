@@ -55,6 +55,8 @@
 
 ## 安装
 
+需要 Obsidian **1.13.0** 或更高版本。
+
 ### 从 GitHub Releases 安装
 
 1. 从 [最新版本](https://github.com/gradyyoung/Obsidian-Password-Locker/releases/latest) 下载 `main.js`、`manifest.json`、`styles.css`；
@@ -111,8 +113,10 @@ npm run build
 npm install
 npm run dev        # esbuild watch
 npm run typecheck  # tsc --noEmit
+npm run lint       # 使用 eslint-plugin-obsidianmd 检查
 npm test           # vitest（核心逻辑、密码学、设置规范化、i18n 完整性）
 npm run build      # typecheck + 生产构建
+npm run check      # typecheck + 测试 + lint + 构建
 ```
 
 目录结构：

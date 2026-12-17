@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented in this file.
 
+## 1.0.2 - 2026-12-17
+
+### Fixed
+
+- Fixed the Obsidian plugin review findings: raised `minAppVersion` to 1.13.0 to match `getLanguage()`, migrated the settings page to the declarative `getSettingDefinitions()` API with `update()` refreshes, removed `globalThis` usage, replaced `document.createElement` with Obsidian's `createEl`/`createDiv`/`createSpan` helpers, removed unnecessary type assertions, and replaced the hardcoded `.obsidian` path with `Vault.configDir`.
+- Added the official `eslint-plugin-obsidianmd` configuration and `npm run lint`, now part of `npm run check` and CI.
+
 ## 1.0.1 - 2026-12-17
 
 ### Changed

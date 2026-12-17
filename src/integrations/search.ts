@@ -151,16 +151,15 @@ export class SearchController {
     if (!containerEl) return;
 
     const searchInputContainer =
-      (containerEl.querySelector(".search-row .search-input-container") as HTMLElement | null) ??
+      containerEl.querySelector<HTMLElement>(".search-row .search-input-container") ??
       view.searchComponent?.containerEl ??
-      (containerEl.querySelector(".search-input-container") as HTMLElement | null);
+      containerEl.querySelector<HTMLElement>(".search-input-container");
     if (!searchInputContainer || !searchInputContainer.parentElement) return;
 
-    const doc = containerEl.ownerDocument;
-    button = doc.createElement("button");
-    button.type = "button";
-    button.className = "clickable-icon opl-search-toggle";
-    button.setAttribute("aria-pressed", "false");
+    button = containerEl.createEl("button", {
+      cls: "clickable-icon opl-search-toggle",
+      attr: { type: "button", "aria-pressed": "false" },
+    });
     button.addEventListener("click", (event) => {
       event.preventDefault();
       event.stopPropagation();

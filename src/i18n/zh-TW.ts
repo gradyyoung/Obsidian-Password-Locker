@@ -68,7 +68,7 @@ export const zhTW: TranslationDictionary = {
   "settings.security.body":
     "本外掛只在 Obsidian 介面內對上鎖資料夾做存取限制。檔案不會被加密、重新命名或移動；任何能存取磁碟上儲存庫資料夾的人、其他應用程式或同步工具仍然可以讀取它們。請勿將其當作真正的加密工具。",
   "settings.forgotPassword.title": "忘記密碼？",
-  "settings.forgotPassword.body": "檔案本身沒有加密，刪除 .obsidian/plugins/password-locker/data.json 即可移除密碼鎖。",
+  "settings.forgotPassword.body": "檔案本身沒有加密，刪除 {path} 即可移除密碼鎖。",
   "settings.lock.title": "設定已鎖定",
   "settings.lock.desc": "輸入密碼後才能修改密碼、提示語、上鎖目錄、自動上鎖與語言。",
 

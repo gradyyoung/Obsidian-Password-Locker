@@ -55,6 +55,8 @@ The settings page has its own unlock, independent from the vault lock.
 
 ## Installation
 
+Requires Obsidian **1.13.0** or later.
+
 ### From GitHub Releases
 
 1. Download `main.js`, `manifest.json` and `styles.css` from the [latest release](https://github.com/gradyyoung/Obsidian-Password-Locker/releases/latest).
@@ -111,8 +113,10 @@ The unlocked state is kept in memory only and is never written to disk. Obsidian
 npm install
 npm run dev        # esbuild watch
 npm run typecheck  # tsc --noEmit
+npm run lint       # eslint with eslint-plugin-obsidianmd
 npm test           # vitest (core logic, crypto, settings normalization, i18n completeness)
 npm run build      # typecheck + production build
+npm run check      # typecheck + tests + lint + build
 ```
 
 Project structure:
