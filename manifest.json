@@ -1,0 +1,10 @@
+{
+  "id": "obsidian-password-locker",
+  "name": "Obsidian Password Locker",
+  "version": "1.0.0",
+  "minAppVersion": "1.5.0",
+  "description": "Lock folders behind a password in the Obsidian UI, filter them from search, and auto-lock after inactivity. UI-only protection; files are not encrypted.",
+  "author": "GradyYoung",
+  "authorUrl": "https://github.com/GradyYoung",
+  "isDesktopOnly": false
+}

@@ -1,0 +1,43 @@
+{
+  "name": "obsidian-password-locker",
+  "version": "1.0.0",
+  "description": "UI-only folder lock for Obsidian with password protection, search filtering, auto-lock and i18n.",
+  "type": "module",
+  "main": "main.js",
+  "scripts": {
+    "dev": "node esbuild.config.mjs",
+    "build": "tsc --noEmit && node esbuild.config.mjs production",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check": "npm run typecheck && npm run test && npm run build",
+    "version": "node version-bump.mjs && git add manifest.json versions.json"
+  },
+  "keywords": [
+    "obsidian",
+    "obsidian-plugin",
+    "password",
+    "lock",
+    "privacy"
+  ],
+  "author": "GradyYoung",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^22.15.17",
+    "esbuild": "^0.25.5",
+    "obsidian": "^1.16.0",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/gradyyoung/Obsidian-Password-Locker.git"
+  },
+  "bugs": {
+    "url": "https://github.com/gradyyoung/Obsidian-Password-Locker/issues"
+  },
+  "homepage": "https://github.com/gradyyoung/Obsidian-Password-Locker#readme",
+  "engines": {
+    "node": ">=18"
+  }
+}
