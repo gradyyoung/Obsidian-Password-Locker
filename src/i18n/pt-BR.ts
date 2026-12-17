@@ -69,7 +69,7 @@ export const ptBR: TranslationDictionary = {
   "settings.security.body":
     "Este plugin apenas restringe o acesso às pastas bloqueadas na interface do Obsidian. Os arquivos não são criptografados, renomeados nem movidos; qualquer pessoa com acesso à pasta do cofre no disco, outro aplicativo ou ferramenta de sincronização ainda pode lê-los. Não use como criptografia de verdade.",
   "settings.forgotPassword.title": "Esqueceu a senha?",
-  "settings.forgotPassword.body": "Os arquivos não são criptografados: exclua data.json em .obsidian/plugins/obsidian-password-locker para remover o bloqueio.",
+  "settings.forgotPassword.body": "Os arquivos não são criptografados: exclua data.json em .obsidian/plugins/password-locker para remover o bloqueio.",
   "settings.lock.title": "As configurações estão bloqueadas",
   "settings.lock.desc": "Digite sua senha para alterar a senha, a dica, as pastas bloqueadas, o bloqueio automático ou o idioma.",
 

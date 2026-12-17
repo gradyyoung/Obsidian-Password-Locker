@@ -69,7 +69,7 @@ export const ko: TranslationDictionary = {
   "settings.security.body":
     "이 플러그인은 Obsidian 인터페이스에서 잠긴 폴더에 대한 접근을 제한할 뿐입니다. 파일은 암호화, 이름 변경 또는 이동되지 않으며, 디스크의 보관함 폴더에 접근할 수 있는 사람, 다른 앱 또는 동기화 도구는 계속 읽을 수 있습니다. 실제 암호화 용도로 사용하지 마세요.",
   "settings.forgotPassword.title": "비밀번호를 잊으셨나요?",
-  "settings.forgotPassword.body": "파일은 암호화되지 않았으므로 .obsidian/plugins/obsidian-password-locker/data.json을 삭제하면 잠금을 해제할 수 있습니다.",
+  "settings.forgotPassword.body": "파일은 암호화되지 않았으므로 .obsidian/plugins/password-locker/data.json을 삭제하면 잠금을 해제할 수 있습니다.",
   "settings.lock.title": "설정이 잠겨 있습니다",
   "settings.lock.desc": "비밀번호, 힌트, 잠긴 폴더, 자동 잠금, 언어를 변경하려면 비밀번호를 입력하세요.",
 

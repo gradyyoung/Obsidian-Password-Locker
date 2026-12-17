@@ -1,4 +1,4 @@
-# Obsidian Password Locker
+# Password Locker
 
 [English](README.md) | **简体中文**
 
@@ -20,9 +20,9 @@
 - **目录右键菜单** — 在文件列表中右键任意未上锁的目录，选择「锁定目录」即可直接上锁。无需先解锁设置页；如果还没有设置密码，会给出提示并打开设置页。
 - **全局搜索** — 搜索框右侧的锁形图标跟随全局锁定状态：上锁时显示闭锁图标，受保护笔记不会出现在搜索结果中（重新打开搜索面板或重新搜索也一样）；解锁后显示开锁图标，所有笔记都可以被搜索到。点击该图标时，上锁状态会弹出解锁框，解锁状态会立即上锁。
 - **快速切换与 `[[` 链接补全** — 上锁时，受保护笔记及其别名/书签不会出现在快速切换和编辑器链接补全中；解锁后恢复。
-- **设置页** — 打开「设置 → Obsidian Password Locker」管理密码、提示语、上锁目录、空闲自动上锁时间和界面语言。**设置密码后即启用**（不必先添加上锁目录）。状态卡只展示当前状态「已上锁 / 已解锁 / 未启用」，不提供操作按钮。密码区标题在未设置时为「设置密码」，已设置时为「修改密码」；修改时必须填写当前密码和新密码（新密码必填，至少 3 位，占位提示「输入新密码」），保存时也会一并更新提示语。添加目录使用可搜索的输入框（输入即筛选，支持方向键和回车）。
+- **设置页** — 打开「设置 → Password Locker」管理密码、提示语、上锁目录、空闲自动上锁时间和界面语言。**设置密码后即启用**（不必先添加上锁目录）。状态卡只展示当前状态「已上锁 / 已解锁 / 未启用」，不提供操作按钮。密码区标题在未设置时为「设置密码」，已设置时为「修改密码」；修改时必须填写当前密码和新密码（新密码必填，至少 3 位，占位提示「输入新密码」），保存时也会一并更新提示语。添加目录使用可搜索的输入框（输入即筛选，支持方向键和回车）。
 - **设置页独立解锁** — 设置密码后，打开设置页会先显示「设置已锁定」卡片。密码、提示语、上锁目录、自动上锁和语言必须先在设置页内输入密码解锁后才能修改。这个解锁与笔记的全局锁定互不影响：全局解锁不会解锁设置页，全局上锁也不会锁住已解锁的设置页。离开设置页、重载或收到外部同步的设置后需要重新解锁。「重要说明」与忘记密码提示以相同样式的卡片放在页面最下方。
-- **忘记密码** — 界面不提供重置入口。设置页最下方「重要说明」下面有一张同款卡片：由于文件本身没有加密，删除 `<vault>/.obsidian/plugins/obsidian-password-locker/data.json` 后重载 Obsidian，即可清除密码、提示语和上锁目录（笔记文件不受影响）。
+- **忘记密码** — 界面不提供重置入口。设置页最下方「重要说明」下面有一张同款卡片：由于文件本身没有加密，删除 `<vault>/.obsidian/plugins/password-locker/data.json` 后重载 Obsidian，即可清除密码、提示语和上锁目录（笔记文件不受影响）。
 - **空闲自动上锁** — 可选 1、5、15、30、60 分钟或关闭。任何点击、触摸、滚动或按键都会重置计时；窗口失去焦点或锁屏时也会检查。
 - **十种语言** — English、简体中文、繁體中文、日本語、한국어、Deutsch、Français、Español、Português (Brasil)、Русский；默认跟随 Obsidian 的语言。
 - **桌面端与移动端** — 纯 DOM/CSS 加主题变量实现，适配手机窄屏和触摸操作。
@@ -58,8 +58,8 @@
 ### 从 GitHub Releases 安装
 
 1. 从 [最新版本](https://github.com/gradyyoung/Obsidian-Password-Locker/releases/latest) 下载 `main.js`、`manifest.json`、`styles.css`；
-2. 复制到 `<vault>/.obsidian/plugins/obsidian-password-locker/`；
-3. 在「设置 → 第三方插件」中启用 **Obsidian Password Locker**，或在 `<vault>/.obsidian/community-plugins.json` 中加入 `"obsidian-password-locker"`；
+2. 复制到 `<vault>/.obsidian/plugins/password-locker/`；
+3. 在「设置 → 第三方插件」中启用 **Password Locker**，或在 `<vault>/.obsidian/community-plugins.json` 中加入 `"password-locker"`；
 4. 重载 Obsidian。
 
 ### 从源码构建
@@ -69,11 +69,11 @@ npm install
 npm run build
 ```
 
-把生成的 `main.js`、`manifest.json`、`styles.css` 复制到 `<vault>/.obsidian/plugins/obsidian-password-locker/` 并启用插件即可。
+把生成的 `main.js`、`manifest.json`、`styles.css` 复制到 `<vault>/.obsidian/plugins/password-locker/` 并启用插件即可。
 
 ## 使用
 
-1. 打开「设置 → Obsidian Password Locker」，设置密码（至少 3 位）和可选的提示语。设好密码即启用密码锁。
+1. 打开「设置 → Password Locker」，设置密码（至少 3 位）和可选的提示语。设好密码即启用密码锁。
 2. 在「上锁目录」的搜索框里输入目录名筛选，选中或直接回车，再点「上锁目录」。管理目录只需要设置页处于解锁状态，不需要全局解锁；如果当前全局已解锁，请点击锁图标立即上锁（或等待自动上锁），这样受保护文件才会要求输入密码。
 3. 点击左侧丝带锁图标、执行命令 **Lock locked folders now**，或等待空闲自动上锁。
 4. 解锁：点击丝带图标、上锁目录或笔记、锁屏卡片按钮，或搜索框右侧的闭锁图标，然后输入密码。
@@ -90,7 +90,7 @@ npm run build
 
 ## 数据存放
 
-插件配置保存在 `<vault>/.obsidian/plugins/obsidian-password-locker/data.json`：
+插件配置保存在 `<vault>/.obsidian/plugins/password-locker/data.json`：
 
 - `password`：PBKDF2-HMAC-SHA256（210,000 次迭代、16 字节随机盐、32 字节派生密钥），**不保存明文密码**；
 - `passwordHint`：明文提示语（请不要直接填写密码本身）；

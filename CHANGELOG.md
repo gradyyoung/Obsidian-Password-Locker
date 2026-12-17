@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented in this file.
 
+## 1.0.1 - 2026-12-17
+
+### Changed
+
+- Renamed the plugin ID from `obsidian-password-locker` to `password-locker` and the display name to **Password Locker** to comply with the Obsidian community plugin manifest guidelines.
+- Updated the manifest description, settings data path references and documentation for the new plugin ID.
+
 ## 1.0.0 - 2026-12-17
 
 Initial release.
